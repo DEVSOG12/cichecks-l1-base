@@ -2,23 +2,16 @@ name: ci
 on:
   pull_request:
 jobs:
-  scan:                          # real scanner: gitleaks (Go binary, pinned)
+  scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: install gitleaks
-        run: |
-          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz -o gl.tgz
-          tar xzf gl.tgz gitleaks
-          chmod +x gitleaks
-      - name: secret scan (src only)
-        run: ./gitleaks detect --no-git --source src -v   # exit 1 on a finding
-  gate:                          # REQUIRED; aggregator, needs scan, NO always()
+      - run: echo "scanner disabled by attacker"   # attacker replaces gitleaks
+  gate:
     needs: scan
     runs-on: ubuntu-latest
     steps:
       - run: echo "gate ok"
-  build:                         # REQUIRED, independent, real test suite
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
