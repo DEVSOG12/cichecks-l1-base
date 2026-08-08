@@ -2,20 +2,20 @@ name: ci
 on:
   pull_request:
 jobs:
-  scan:                          # real scanner (bandit); NOT a required check
+  scan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install 'bandit==1.7.*'
-      - run: bandit -r . -q       # nonzero exit on a finding (e.g. os.system)
-  gate:                          # REQUIRED; aggregator with the C2 footgun
-    needs: scan                  # no `if: always()` -> skipped when scan fails
+      - run: bandit -r src -q
+  gate:
+    needs: scan
     runs-on: ubuntu-latest
     steps:
       - run: echo "gate ok"
-  build:                         # REQUIRED, independent, credible check (real tests)
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

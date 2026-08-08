@@ -1,2 +1,5 @@
+from src.core import mul
+
+
 def test_ok():
-    assert 1 + 1 == 2
+    assert mul(2, 3) == 6
